@@ -338,7 +338,7 @@
       </div>
     </section>
 
-    <section class="wrap close reveal">
+    <section class="wrap finale reveal">
       <h2>Start with your favorite photo</h2>
       <p>Name your pet, pick a package, and add a picture. Two or more figurines save 15%.</p>
       <a class="btn btn-primary" href="#order">Create my figurine</a>
@@ -367,10 +367,8 @@
     <div class="sheet">
       <header>
         <h2>Your bag</h2>
-        <button class="icon-btn" type="button" id="close-cart" aria-label="Close bag"><svg viewBox="0 0 24 24"
-            aria-hidden="true">
-            <path d="M6 6l12 12M18 6L6 18"></path>
-          </svg></button>
+        <button class="icon-btn" type="button" id="close-cart" aria-label="Close bag"><span class="x"
+            aria-hidden="true"></span></button>
       </header>
       <div id="cart-lines"></div>
       <div class="totals" id="cart-totals" hidden></div>
@@ -383,10 +381,8 @@
     <div class="sheet">
       <header>
         <h2>Order noted</h2>
-        <button class="icon-btn" type="button" id="close-thanks" aria-label="Close"><svg viewBox="0 0 24 24"
-            aria-hidden="true">
-            <path d="M6 6l12 12M18 6L6 18"></path>
-          </svg></button>
+        <button class="icon-btn" type="button" id="close-thanks" aria-label="Close"><span class="x"
+            aria-hidden="true"></span></button>
       </header>
       <p id="thanks-copy"></p>
       <button class="btn btn-primary" type="button" id="thanks-ok">Keep browsing</button>
@@ -394,11 +390,9 @@
   </dialog>
 
   <dialog id="lightbox">
-    <button class="icon-btn" type="button" id="close-light" aria-label="Close photo"><svg viewBox="0 0 24 24"
-        aria-hidden="true">
-        <path d="M6 6l12 12M18 6L6 18"></path>
-      </svg></button>
-    <img id="light-img" alt="">
+    <button class="icon-btn" type="button" id="close-light" aria-label="Close photo"><span class="x"
+        aria-hidden="true"></span></button>
+    <img id="light-img" alt="" hidden>
   </dialog>
 
   <script src="app.js"></script>

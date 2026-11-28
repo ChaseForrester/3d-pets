@@ -149,7 +149,7 @@ a {
     font-weight: 600;
 }
 
-.menu-toggle {
+button.menu-toggle {
     display: none;
 }
 
@@ -160,10 +160,12 @@ a {
 
 .product {
     display: grid;
-    grid-template-columns: 1.15fr 0.85fr;
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
     gap: 42px;
     padding: 34px 0 20px;
     align-items: start;
+    position: relative;
+    z-index: 1;
 }
 
 .product>*,
@@ -515,7 +517,7 @@ a {
 }
 
 .story .btn-primary,
-.close .btn-primary,
+.finale .btn-primary,
 .sticky-buy .btn-primary {
     flex: none;
 }
@@ -623,7 +625,7 @@ a {
 .story h2,
 .section-head h2,
 .peace h2,
-.close h2 {
+.finale h2 {
     font-family: var(--serif);
     font-weight: 560;
     font-size: clamp(32px, 4vw, 48px);
@@ -822,7 +824,9 @@ a {
     color: var(--muted);
 }
 
-.close {
+.finale {
+    position: relative;
+    z-index: 0;
     margin: 10px auto 40px;
     background: var(--moss);
     color: #f7f4ef;
@@ -831,11 +835,11 @@ a {
     text-align: center;
 }
 
-.close p {
+.finale p {
     color: #d5e4db;
 }
 
-.close .btn-primary {
+.finale .btn-primary {
     background: var(--clay);
     max-width: 280px;
     margin: 0 auto;
@@ -913,23 +917,46 @@ dialog:not([open]) {
 .icon-btn {
     width: 36px;
     height: 36px;
+    max-width: 36px;
+    max-height: 36px;
     display: grid;
     place-items: center;
+    flex: none;
+    overflow: hidden;
     border: 0;
     background: transparent;
     cursor: pointer;
     padding: 0;
     color: var(--ink);
+    font-size: 16px;
+    line-height: 1;
 }
 
-.icon-btn svg {
-    width: 18px;
-    height: 18px;
+.icon-btn .x {
+    position: relative;
     display: block;
-    fill: none;
-    stroke: currentColor;
-    stroke-width: 2;
-    stroke-linecap: round;
+    width: 14px;
+    height: 14px;
+}
+
+.icon-btn .x::before,
+.icon-btn .x::after {
+    content: "";
+    position: absolute;
+    left: 6px;
+    top: 0;
+    width: 2px;
+    height: 14px;
+    border-radius: 1px;
+    background: currentColor;
+}
+
+.icon-btn .x::before {
+    transform: rotate(45deg);
+}
+
+.icon-btn .x::after {
+    transform: rotate(-45deg);
 }
 
 .cart-line {
@@ -977,20 +1004,29 @@ dialog:not([open]) {
 }
 
 #lightbox {
-    width: min(860px, calc(100% - 24px));
+    width: min(920px, calc(100vw - 32px));
+    max-height: calc(100vh - 32px);
     background: transparent;
-    overflow: visible;
+    overflow: hidden;
+    padding: 0;
 }
 
 #lightbox img {
-    width: 100%;
+    display: block;
+    width: auto;
+    max-width: 100%;
+    max-height: calc(100vh - 32px);
+    margin: 0 auto;
+    object-fit: contain;
     border-radius: 18px;
+    background: #1b1612;
 }
 
 #lightbox .icon-btn {
     position: absolute;
     top: 12px;
     right: 12px;
+    z-index: 2;
     border-radius: 50%;
     color: white;
     background: rgba(20, 14, 10, 0.72);
@@ -1034,7 +1070,7 @@ dialog:not([open]) {
         animation: menu-in 0.22s ease;
     }
 
-    .menu-toggle {
+    button.menu-toggle {
         display: inline-flex;
     }
 

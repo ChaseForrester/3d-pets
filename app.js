@@ -209,13 +209,19 @@ document.querySelector(".thumbs").addEventListener("keydown", (event) => {
     next.click();
     event.preventDefault();
 });
+const lightbox = document.querySelector("#lightbox");
+const lightImg = document.querySelector("#light-img");
 mainPhoto.addEventListener("click", () => {
-    const light = document.querySelector("#light-img");
-    light.src = mainPhoto.src;
-    light.alt = mainPhoto.alt;
-    document.querySelector("#lightbox").showModal();
+    lightImg.src = mainPhoto.src;
+    lightImg.alt = mainPhoto.alt;
+    lightImg.hidden = false;
+    lightbox.showModal();
 });
-document.querySelector("#close-light").addEventListener("click", () => document.querySelector("#lightbox").close());
+document.querySelector("#close-light").addEventListener("click", () => lightbox.close());
+lightbox.addEventListener("close", () => {
+    lightImg.hidden = true;
+    lightImg.removeAttribute("src");
+});
 
 document.querySelector("#open-cart").addEventListener("click", () => cartDialog.showModal());
 document.querySelector("#close-cart").addEventListener("click", () => cartDialog.close());
