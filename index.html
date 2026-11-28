@@ -47,24 +47,14 @@
     <div class="wrap product">
       <div class="gallery">
         <div class="stage">
-          <img id="main-photo" src="assets/hero-golden.jpg"
-            alt="Hand-painted golden retriever figurine on an ivory background">
+          <img id="main-photo" src="assets/spaniel-compare.jpg"
+            alt="A painted spaniel figurine held in front of a photo of the same dog">
           <span class="zoom-hint">Click to enlarge</span>
         </div>
         <div class="thumbs" role="listbox" aria-label="Product photos">
-          <button type="button" aria-current="true" data-src="assets/hero-golden.jpg"
-            data-alt="Hand-painted golden retriever figurine on an ivory background"><img src="assets/hero-golden.jpg"
-              alt=""></button>
-          <button type="button" data-src="assets/golden-angle.jpg"
-            data-alt="The same golden retriever figurine from a three-quarter angle"><img src="assets/golden-angle.jpg"
-              alt=""></button>
-          <button type="button" data-src="assets/golden-face.jpg" data-alt="Close view of the painted eyes and fur"><img
-              src="assets/golden-face.jpg" alt=""></button>
-          <button type="button" data-src="assets/golden-home.jpg"
-            data-alt="Golden retriever figurine on a wooden shelf in daylight"><img src="assets/golden-home.jpg"
-              alt=""></button>
-          <button type="button" data-src="assets/golden-closer.jpg"
-            data-alt="Closer view of the figurine on the shelf"><img src="assets/golden-closer.jpg" alt=""></button>
+          <button type="button" aria-current="true" data-src="assets/spaniel-compare.jpg"
+            data-alt="A painted spaniel figurine held in front of a photo of the same dog"><img
+              src="assets/spaniel-compare.jpg" alt=""></button>
           <button type="button" data-src="assets/tabby.jpg" data-alt="Hand-painted orange tabby cat figurine"><img
               src="assets/tabby.jpg" alt=""></button>
           <button type="button" data-src="assets/frenchie.jpg" data-alt="Hand-painted fawn French bulldog figurine"><img
@@ -73,12 +63,14 @@
               src="assets/husky.jpg" alt=""></button>
           <button type="button" data-src="assets/corgi.jpg" data-alt="Hand-painted corgi figurine curled up asleep"><img
               src="assets/corgi.jpg" alt=""></button>
-          <button type="button" data-src="assets/hands.jpg"
-            data-alt="Two hands holding the golden retriever figurine"><img src="assets/hands.jpg" alt=""></button>
+          <button type="button" data-src="assets/hero-golden.jpg" data-alt="Hand-painted golden retriever figurine"><img
+              src="assets/hero-golden.jpg" alt=""></button>
+          <button type="button" data-src="assets/painting.jpg"
+            data-alt="A brush painting a golden retriever figurine"><img src="assets/painting.jpg" alt=""></button>
           <button type="button" data-src="assets/gift-box.jpg"
             data-alt="Figurine packed in tissue inside a kraft box"><img src="assets/gift-box.jpg" alt=""></button>
-          <button type="button" data-src="assets/painting.jpg"
-            data-alt="A brush painting the golden retriever figurine"><img src="assets/painting.jpg" alt=""></button>
+          <button type="button" data-src="assets/desk-photos.jpg"
+            data-alt="Printed photos of a dog spread on a desk"><img src="assets/desk-photos.jpg" alt=""></button>
         </div>
       </div>
 
@@ -196,8 +188,13 @@
     <section id="results" class="reveal">
       <div class="section-head wrap">
         <h2>Photo next to the finished piece</h2>
-        <p>Each pair is a reference photo and the painted figurine made in that coat and face.</p>
+        <p>The spaniel below is one piece held up to the photo. The other cards are different pets.</p>
       </div>
+      <figure class="feature wrap">
+        <img src="assets/spaniel-compare.jpg"
+          alt="A painted spaniel figurine held beside a tablet photo of the same dog">
+        <figcaption>Spaniel figurine beside the photo it came from.</figcaption>
+      </figure>
       <div class="wrap grid-results">
         <article class="pair">
           <div class="pair-photos">
@@ -370,7 +367,10 @@
     <div class="sheet">
       <header>
         <h2>Your bag</h2>
-        <button class="icon-btn" type="button" id="close-cart" aria-label="Close bag">×</button>
+        <button class="icon-btn" type="button" id="close-cart" aria-label="Close bag"><svg viewBox="0 0 24 24"
+            aria-hidden="true">
+            <path d="M6 6l12 12M18 6L6 18"></path>
+          </svg></button>
       </header>
       <div id="cart-lines"></div>
       <div class="totals" id="cart-totals" hidden></div>
@@ -383,7 +383,10 @@
     <div class="sheet">
       <header>
         <h2>Order noted</h2>
-        <button class="icon-btn" type="button" id="close-thanks" aria-label="Close">×</button>
+        <button class="icon-btn" type="button" id="close-thanks" aria-label="Close"><svg viewBox="0 0 24 24"
+            aria-hidden="true">
+            <path d="M6 6l12 12M18 6L6 18"></path>
+          </svg></button>
       </header>
       <p id="thanks-copy"></p>
       <button class="btn btn-primary" type="button" id="thanks-ok">Keep browsing</button>
@@ -391,7 +394,10 @@
   </dialog>
 
   <dialog id="lightbox">
-    <button class="icon-btn" type="button" id="close-light" aria-label="Close photo">×</button>
+    <button class="icon-btn" type="button" id="close-light" aria-label="Close photo"><svg viewBox="0 0 24 24"
+        aria-hidden="true">
+        <path d="M6 6l12 12M18 6L6 18"></path>
+      </svg></button>
     <img id="light-img" alt="">
   </dialog>
 
