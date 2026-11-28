@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Custom Pet Figurine — 3D Pets</title>
+  <meta name="description"
+    content="Order a hand-painted custom pet figurine made from your photos. Choose a sitting pose or an exact pose, approve the piece, and keep them close.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,520;9..144,620&family=Outfit:wght@400;500;600&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+</head>
+
+<body>
+  <a class="skip" href="#order">Skip to the order form</a>
+  <p class="announce">Order two or more figurines and save 15%. The discount lands in the bag.</p>
+  <header class="header">
+    <a class="logo" href="#top">
+      <svg viewBox="0 0 48 48" aria-hidden="true">
+        <circle cx="24" cy="24" r="24" fill="#234237" />
+        <circle cx="16" cy="16" r="4" fill="#f4efe8" />
+        <circle cx="32" cy="16" r="4" fill="#f4efe8" />
+        <circle cx="13" cy="26" r="3.2" fill="#f4efe8" />
+        <circle cx="35" cy="26" r="3.2" fill="#f4efe8" />
+        <ellipse cx="24" cy="31" rx="7" ry="6" fill="#c2542d" />
+      </svg>
+      3D Pets
+    </a>
+    <nav class="nav" id="nav" aria-label="Page">
+      <a href="#story">The story</a>
+      <a href="#results">Results</a>
+      <a href="#journey">How it works</a>
+      <a href="#faq">FAQ</a>
+      <a href="#order">Order</a>
+    </nav>
+    <button class="menu-toggle btn btn-ghost" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+    <button class="bag" type="button" id="open-cart">Bag <strong id="bag-count">0</strong></button>
+  </header>
+
+  <main id="top">
+    <div class="wrap product">
+      <div>
+        <div class="stage">
+          <img id="main-photo" src="assets/hero-golden.jpg"
+            alt="Hand-painted golden retriever figurine on an ivory background">
+        </div>
+        <div class="thumbs" role="listbox" aria-label="Product photos">
+          <button type="button" aria-current="true" data-src="assets/hero-golden.jpg"
+            data-alt="Hand-painted golden retriever figurine on an ivory background"><img src="assets/hero-golden.jpg"
+              alt=""></button>
+          <button type="button" data-src="assets/golden-angle.jpg"
+            data-alt="The same golden retriever figurine from a three-quarter angle"><img src="assets/golden-angle.jpg"
+              alt=""></button>
+          <button type="button" data-src="assets/golden-face.jpg" data-alt="Close view of the painted eyes and fur"><img
+              src="assets/golden-face.jpg" alt=""></button>
+          <button type="button" data-src="assets/golden-home.jpg"
+            data-alt="Golden retriever figurine on a wooden shelf in daylight"><img src="assets/golden-home.jpg"
+              alt=""></button>
+          <button type="button" data-src="assets/golden-closer.jpg"
+            data-alt="Closer view of the figurine on the shelf"><img src="assets/golden-closer.jpg" alt=""></button>
+          <button type="button" data-src="assets/tabby.jpg" data-alt="Hand-painted orange tabby cat figurine"><img
+              src="assets/tabby.jpg" alt=""></button>
+          <button type="button" data-src="assets/frenchie.jpg" data-alt="Hand-painted fawn French bulldog figurine"><img
+              src="assets/frenchie.jpg" alt=""></button>
+          <button type="button" data-src="assets/husky.jpg" data-alt="Hand-painted black and white husky figurine"><img
+              src="assets/husky.jpg" alt=""></button>
+          <button type="button" data-src="assets/corgi.jpg" data-alt="Hand-painted corgi figurine curled up asleep"><img
+              src="assets/corgi.jpg" alt=""></button>
+          <button type="button" data-src="assets/hands.jpg"
+            data-alt="Two hands holding the golden retriever figurine"><img src="assets/hands.jpg" alt=""></button>
+          <button type="button" data-src="assets/gift-box.jpg"
+            data-alt="Figurine packed in tissue inside a kraft box"><img src="assets/gift-box.jpg" alt=""></button>
+          <button type="button" data-src="assets/painting.jpg"
+            data-alt="A brush painting the golden retriever figurine"><img src="assets/painting.jpg" alt=""></button>
+        </div>
+      </div>
+
+      <section class="buy" id="order" aria-labelledby="product-title">
+        <p class="eyebrow">Hand-painted from your photos</p>
+        <h1 id="product-title">A custom figurine of your pet</h1>
+        <p class="lede">Send a few clear photos. The pose is sculpted for your animal, then the coat, markings, and eyes
+          are painted by hand.</p>
+        <div class="price-row">
+          <div class="price" id="price">$79</div>
+          <div class="price-note" id="price-note">Classic Sit · about 5 weeks</div>
+        </div>
+        <form id="order-form" novalidate>
+          <fieldset class="packages">
+            <legend class="sr-only">Package</legend>
+            <label class="package">
+              <input type="radio" name="package" value="classic" checked>
+              <span><b>Classic Sit</b><small>A calm sitting pose, painted to your pet’s markings.</small></span>
+              <span class="amt">$79</span>
+            </label>
+            <label class="package">
+              <input type="radio" name="package" value="preview">
+              <span><b>Guided Preview</b><small>Sitting pose, plus photos to approve before it ships.</small></span>
+              <span class="amt">$119</span>
+            </label>
+            <label class="package">
+              <input type="radio" name="package" value="exact">
+              <span><b>Exact Pose</b><small>We follow the pose in your photo, and you approve it first.</small></span>
+              <span class="amt">$169</span>
+            </label>
+          </fieldset>
+          <div class="row-2">
+            <label class="field"><span>Pet’s name</span><input id="pet-name" name="pet" type="text" autocomplete="off"
+                required placeholder="Buddy"></label>
+            <label class="field"><span>Quantity</span>
+              <span class="qty">
+                <button type="button" id="qty-minus" aria-label="Fewer">−</button>
+                <input id="qty" name="qty" inputmode="numeric" value="1" aria-label="Quantity">
+                <button type="button" id="qty-plus" aria-label="More">+</button>
+              </span>
+            </label>
+          </div>
+          <label class="field"><span>A photo to start from</span>
+            <span class="file">
+              <img id="upload-preview" alt="" src="assets/desk-photos.jpg">
+              <input id="photo" name="photo" type="file" accept="image/*">
+            </span>
+          </label>
+          <p class="error" id="form-error" role="alert"></p>
+          <div class="actions">
+            <button class="btn btn-primary" type="submit" id="add-btn">Add to bag</button>
+          </div>
+        </form>
+        <ul class="checks">
+          <li>Likeness checked against your photos</li>
+          <li>Painted by hand, not a plush toy</li>
+          <li>30-day money-back guarantee</li>
+          <li>Free shipping in a rigid box</li>
+        </ul>
+      </section>
+    </div>
+
+    <div class="wrap band">
+      <article>
+        <h2>Full refund</h2>
+        <p>If the figurine is not your pet, send it back within 30 days. The figurine price is refunded.</p>
+      </article>
+      <article>
+        <h2>Made to order</h2>
+        <p>Classic Sit and Guided Preview take about 5 weeks. Exact Pose takes about 4. Revisions and holidays add time.
+        </p>
+      </article>
+      <article>
+        <h2>What you receive</h2>
+        <p>A solid painted figurine with your pet’s markings, face, and the pose you chose. It is a keepsake, not a
+          stuffed animal.</p>
+      </article>
+    </div>
+
+    <div class="wrap specs">
+      <details class="spec" open>
+        <summary>What the artists match</summary>
+        <ul>
+          <li>Coat color and the patches that make your pet recognizable</li>
+          <li>Face, ears, and the look in the eyes</li>
+          <li>A sitting pose, or the pose from your photo on Exact Pose</li>
+        </ul>
+      </details>
+      <details class="spec">
+        <summary>Shipping and approval</summary>
+        <p>Guided Preview and Exact Pose include a photo of the finished paint before the box leaves. We ship after you
+          say yes. Every package includes free shipping.</p>
+      </details>
+    </div>
+
+    <section class="wrap story" id="story">
+      <div>
+        <p class="eyebrow">From photos to a shelf</p>
+        <h2>See the piece come together</h2>
+        <p class="lede">A short look at one golden retriever: the reference prints, the paint, the figurine, and the
+          spot it lands at home.</p>
+        <a class="btn btn-primary" href="#order" style="max-width: 240px;">Start with photos</a>
+      </div>
+      <div class="video-frame">
+        <video controls playsinline poster="assets/golden-home.jpg" preload="metadata">
+          <source src="assets/story.mp4" type="video/mp4">
+        </video>
+      </div>
+    </section>
+
+    <section id="results">
+      <div class="section-head wrap">
+        <h2>Photo next to the finished piece</h2>
+        <p>Each pair is a reference photo and the painted figurine made in that coat and face.</p>
+      </div>
+      <div class="wrap grid-results">
+        <article class="pair">
+          <div class="pair-photos">
+            <figure><img src="assets/photo-golden.jpg" alt="Golden retriever sitting indoors">
+              <figcaption>Photo</figcaption>
+            </figure>
+            <figure><img src="assets/hero-golden.jpg" alt="Painted golden retriever figurine">
+              <figcaption>Figurine</figcaption>
+            </figure>
+          </div>
+          <p>Golden retriever</p>
+        </article>
+        <article class="pair">
+          <div class="pair-photos">
+            <figure><img src="assets/photo-tabby.jpg" alt="Orange tabby cat">
+              <figcaption>Photo</figcaption>
+            </figure>
+            <figure><img src="assets/tabby.jpg" alt="Painted orange tabby figurine">
+              <figcaption>Figurine</figcaption>
+            </figure>
+          </div>
+          <p>Orange tabby</p>
+        </article>
+        <article class="pair">
+          <div class="pair-photos">
+            <figure><img src="assets/photo-frenchie.jpg" alt="Fawn French bulldog">
+              <figcaption>Photo</figcaption>
+            </figure>
+            <figure><img src="assets/frenchie.jpg" alt="Painted French bulldog figurine">
+              <figcaption>Figurine</figcaption>
+            </figure>
+          </div>
+          <p>French bulldog</p>
+        </article>
+        <article class="pair">
+          <div class="pair-photos">
+            <figure><img src="assets/photo-husky.jpg" alt="Black and white husky outdoors">
+              <figcaption>Photo</figcaption>
+            </figure>
+            <figure><img src="assets/husky.jpg" alt="Painted husky figurine">
+              <figcaption>Figurine</figcaption>
+            </figure>
+          </div>
+          <p>Husky</p>
+        </article>
+        <article class="pair">
+          <div class="pair-photos">
+            <figure><img src="assets/photo-corgi.jpg" alt="Tan and white corgi asleep on a blanket">
+              <figcaption>Photo</figcaption>
+            </figure>
+            <figure><img src="assets/corgi.jpg" alt="Painted sleeping corgi figurine">
+              <figcaption>Figurine</figcaption>
+            </figure>
+          </div>
+          <p>Corgi</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="wrap peace" id="guarantee">
+      <img src="assets/hands.jpg" alt="Hands holding a painted golden retriever figurine">
+      <div>
+        <p class="eyebrow">Before it ships</p>
+        <h2>You can see it first</h2>
+        <p class="lede">Guided Preview and Exact Pose stop for your approval. If a marking is off, it goes back to the
+          painter. If you still do not want the piece after it arrives, the 30-day refund covers the figurine price.</p>
+        <a class="btn btn-ghost" href="#order">Choose a package</a>
+      </div>
+    </section>
+
+    <section id="journey">
+      <div class="section-head wrap">
+        <h2>How a figurine is made</h2>
+      </div>
+      <div class="wrap journey">
+        <article class="step">
+          <img src="assets/desk-photos.jpg" alt="Printed photos of a golden retriever spread on a desk">
+          <div><span>Step 1</span>
+            <h3>Send the photos</h3>
+            <p>A front view, a side, and a back if you have it. Daylight and a plain background help the face read
+              clearly.</p>
+          </div>
+        </article>
+        <article class="step">
+          <img src="assets/golden-angle.jpg" alt="Sculpted golden retriever figurine from the side">
+          <div><span>Step 2</span>
+            <h3>Sculpt the pose</h3>
+            <p>The form follows your pet’s build. Classic packages sit. Exact Pose uses the posture in your photo.</p>
+          </div>
+        </article>
+        <article class="step">
+          <img src="assets/painting.jpg" alt="Paintbrush working on the figurine">
+          <div><span>Step 3</span>
+            <h3>Paint the coat</h3>
+            <p>Markings, shade, and eyes are painted by hand so the face is the one you know.</p>
+          </div>
+        </article>
+        <article class="step">
+          <img src="assets/gift-box.jpg" alt="Finished figurine packed in a gift box">
+          <div><span>Step 4</span>
+            <h3>Pack and ship</h3>
+            <p>The piece is set in tissue, boxed, and shipped free. It is ready for a shelf, not a toy bin.</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="wrap" id="faq">
+      <div class="section-head">
+        <h2>Questions</h2>
+      </div>
+      <div class="faq">
+        <details>
+          <summary>How long does it take?</summary>
+          <p>Classic Sit and Guided Preview take about 5 weeks. Exact Pose takes about 4 weeks. A revision, or an order
+            placed around a holiday, can add time.</p>
+        </details>
+        <details>
+          <summary>What if it does not look like my pet?</summary>
+          <p>Guided Preview and Exact Pose include photos of the painted piece before shipping. Tell us what to change
+            and it is adjusted. Every order can be returned within 30 days for a refund of the figurine price.</p>
+        </details>
+        <details>
+          <summary>Is it plush or solid?</summary>
+          <p>Solid. The shape is made for your pet, then painted. It is a hard keepsake, not a stuffed toy.</p>
+        </details>
+        <details>
+          <summary>Can I change the pose?</summary>
+          <p>Classic Sit and Guided Preview use a sitting pose. Exact Pose matches the pose in your photo, including a
+            nap or an odd sit.</p>
+        </details>
+        <details>
+          <summary>Which photos should I upload?</summary>
+          <p>Clear, well-lit shots. Front for the face and eyes, side for the body markings, and a back view when you
+            have one.</p>
+        </details>
+        <details>
+          <summary>Do you ship internationally?</summary>
+          <p>Yes. Transit time depends on the destination. Every figurine is packed to travel.</p>
+        </details>
+      </div>
+    </section>
+
+    <section class="wrap close">
+      <h2>Start with your favorite photo</h2>
+      <p>Name your pet, pick a package, and add a picture. Two or more figurines save 15%.</p>
+      <a class="btn btn-primary" href="#order">Create my figurine</a>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div>3D Pets · Demo storefront. Checkout does not take payment.</div>
+    <nav aria-label="Footer">
+      <a href="#journey">How it works</a>
+      <a href="#results">Results</a>
+      <a href="#faq">FAQ</a>
+      <a href="#order">Order</a>
+    </nav>
+  </footer>
+
+  <div class="sticky-buy">
+    <div>
+      <strong id="sticky-price">$79</strong>
+      <div class="price-note" id="sticky-name">Classic Sit</div>
+    </div>
+    <button class="btn btn-primary" type="button" id="sticky-add" style="flex:0 0 auto;">Add to bag</button>
+  </div>
+
+  <dialog id="cart">
+    <div class="sheet">
+      <header>
+        <h2>Your bag</h2>
+        <button class="icon-btn" type="button" id="close-cart" aria-label="Close bag">×</button>
+      </header>
+      <div id="cart-lines"></div>
+      <div class="totals" id="cart-totals" hidden></div>
+      <button class="btn btn-primary" type="button" id="checkout" style="width:100%; margin-top:14px;">Place demo
+        order</button>
+      <p class="price-note" id="cart-note"></p>
+    </div>
+  </dialog>
+
+  <dialog id="thanks">
+    <div class="sheet">
+      <header>
+        <h2>Order noted</h2>
+        <button class="icon-btn" type="button" id="close-thanks" aria-label="Close">×</button>
+      </header>
+      <p id="thanks-copy"></p>
+      <button class="btn btn-primary" type="button" id="thanks-ok">Keep browsing</button>
+    </div>
+  </dialog>
+
+  <dialog id="lightbox">
+    <header><button class="icon-btn" type="button" id="close-light" aria-label="Close photo">×</button></header>
+    <img id="light-img" alt="">
+  </dialog>
+
+  <script src="app.js"></script>
+</body>
+
+</html>
