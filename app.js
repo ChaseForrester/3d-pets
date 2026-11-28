@@ -63,16 +63,28 @@ function discountRate() {
     return units() >= 2 ? 0.15 : 0;
 }
 
+function pulse(el, className) {
+    el.classList.remove(className);
+    void el.offsetWidth;
+    el.classList.add(className);
+}
+
 function renderPrice() {
     const pack = selectedPackage();
-    priceEl.textContent = money(pack.price);
+    const next = money(pack.price);
+    if (priceEl.textContent !== next && priceEl.dataset.ready === "1") pulse(priceEl, "tick");
+    priceEl.dataset.ready = "1";
+    priceEl.textContent = next;
     noteEl.textContent = pack.note;
-    stickyPrice.textContent = money(pack.price);
+    stickyPrice.textContent = next;
     stickyName.textContent = pack.name;
 }
 
 function renderCart() {
-    bagCount.textContent = String(units());
+    const count = String(units());
+    if (bagCount.textContent !== count && bagCount.dataset.ready === "1") pulse(document.querySelector(".bag"), "pop");
+    bagCount.dataset.ready = "1";
+    bagCount.textContent = count;
     if (cart.length === 0) {
         linesEl.innerHTML = '<p class="empty">Your bag is empty.</p>';
         totalsEl.hidden = true;
@@ -106,10 +118,13 @@ function addCurrent(event) {
     if (event) event.preventDefault();
     const pet = document.querySelector("#pet-name").value.trim();
     const photo = document.querySelector("#photo");
+    const petInput = document.querySelector("#pet-name");
     errorEl.textContent = "";
+    petInput.classList.remove("invalid");
     if (!pet) {
         errorEl.textContent = "Add your pet’s name.";
-        document.querySelector("#pet-name").focus();
+        petInput.classList.add("invalid");
+        petInput.focus();
         return;
     }
     if (photo.files[0] && !photo.files[0].type.startsWith("image/")) {
@@ -141,6 +156,10 @@ qtyInput.addEventListener("change", () => {
     qtyInput.value = String(readQty());
 });
 
+document.querySelector("#pet-name").addEventListener("input", () => {
+    document.querySelector("#pet-name").classList.remove("invalid");
+});
+
 form.addEventListener("submit", addCurrent);
 document.querySelector("#sticky-add").addEventListener("click", () => {
     addCurrent();
@@ -150,19 +169,45 @@ document.querySelector("#sticky-add").addEventListener("click", () => {
 document.querySelector("#photo").addEventListener("change", () => {
     const file = document.querySelector("#photo").files[0];
     const preview = document.querySelector("#upload-preview");
+    const fileName = document.querySelector("#file-name");
     if (!file || !file.type.startsWith("image/")) return;
+    preview.hidden = false;
     preview.src = URL.createObjectURL(file);
     preview.alt = "Your uploaded photo";
+    preview.closest(".file").classList.add("has-photo");
+    fileName.textContent = file.name;
 });
 
 const mainPhoto = document.querySelector("#main-photo");
-document.querySelectorAll(".thumbs button").forEach((button) => {
+const thumbButtons = [...document.querySelectorAll(".thumbs button")];
+thumbButtons.forEach((button) => {
+    button.setAttribute("aria-label", button.dataset.alt);
     button.addEventListener("click", () => {
-        mainPhoto.src = button.dataset.src;
-        mainPhoto.alt = button.dataset.alt;
-        document.querySelectorAll(".thumbs button").forEach((item) => item.removeAttribute("aria-current"));
+        if (mainPhoto.getAttribute("src") === button.dataset.src) return;
+        mainPhoto.classList.add("is-swapping");
+        window.setTimeout(() => {
+            mainPhoto.src = button.dataset.src;
+            mainPhoto.alt = button.dataset.alt;
+            mainPhoto.classList.remove("is-swapping");
+        }, 180);
+        thumbButtons.forEach((item) => item.removeAttribute("aria-current"));
         button.setAttribute("aria-current", "true");
+        const rail = button.parentElement;
+        rail.scrollTo({
+            left: button.offsetLeft - (rail.clientWidth - button.clientWidth) / 2,
+            behavior: motionOk ? "smooth" : "auto"
+        });
     });
+});
+document.querySelector(".thumbs").addEventListener("keydown", (event) => {
+    if (event.key !== "ArrowRight" && event.key !== "ArrowLeft") return;
+    const index = thumbButtons.indexOf(document.activeElement);
+    if (index < 0) return;
+    const step = event.key === "ArrowRight" ? 1 : -1;
+    const next = thumbButtons[(index + step + thumbButtons.length) % thumbButtons.length];
+    next.focus();
+    next.click();
+    event.preventDefault();
 });
 mainPhoto.addEventListener("click", () => {
     const light = document.querySelector("#light-img");
@@ -226,6 +271,20 @@ nav.addEventListener("click", (event) => {
 document.addEventListener("scroll", () => {
     document.querySelector(".header").classList.toggle("scrolled", window.scrollY > 4);
 }, { passive: true });
+
+const motionOk = !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+if (motionOk && "IntersectionObserver" in window) {
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+            if (!entry.isIntersecting) return;
+            entry.target.classList.add("in");
+            observer.unobserve(entry.target);
+        });
+    }, { threshold: 0.16 });
+    document.querySelectorAll(".reveal").forEach((el) => observer.observe(el));
+} else {
+    document.querySelectorAll(".reveal").forEach((el) => el.classList.add("in"));
+}
 
 renderPrice();
 renderCart();

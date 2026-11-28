@@ -14,6 +14,7 @@
     rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <script>document.documentElement.classList.add("js")</script>
 </head>
 
 <body>
@@ -39,15 +40,16 @@
       <a href="#order">Order</a>
     </nav>
     <button class="menu-toggle btn btn-ghost" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
-    <button class="bag" type="button" id="open-cart">Bag <strong id="bag-count">0</strong></button>
+    <button class="bag" type="button" id="open-cart">Bag <strong id="bag-count" aria-live="polite">0</strong></button>
   </header>
 
   <main id="top">
     <div class="wrap product">
-      <div>
+      <div class="gallery">
         <div class="stage">
           <img id="main-photo" src="assets/hero-golden.jpg"
             alt="Hand-painted golden retriever figurine on an ivory background">
+          <span class="zoom-hint">Click to enlarge</span>
         </div>
         <div class="thumbs" role="listbox" aria-label="Product photos">
           <button type="button" aria-current="true" data-src="assets/hero-golden.jpg"
@@ -121,7 +123,11 @@
           </div>
           <label class="field"><span>A photo to start from</span>
             <span class="file">
-              <img id="upload-preview" alt="" src="assets/desk-photos.jpg">
+              <img id="upload-preview" alt="" hidden>
+              <span class="file-copy">
+                <strong>Add a photo of your pet</strong>
+                <small id="file-name">Optional. A clear face works best.</small>
+              </span>
               <input id="photo" name="photo" type="file" accept="image/*">
             </span>
           </label>
@@ -139,7 +145,7 @@
       </section>
     </div>
 
-    <div class="wrap band">
+    <div class="wrap band reveal">
       <article>
         <h2>Full refund</h2>
         <p>If the figurine is not your pet, send it back within 30 days. The figurine price is refunded.</p>
@@ -156,7 +162,7 @@
       </article>
     </div>
 
-    <div class="wrap specs">
+    <div class="wrap specs reveal">
       <details class="spec" open>
         <summary>What the artists match</summary>
         <ul>
@@ -172,13 +178,13 @@
       </details>
     </div>
 
-    <section class="wrap story" id="story">
+    <section class="wrap story reveal" id="story">
       <div>
         <p class="eyebrow">From photos to a shelf</p>
         <h2>See the piece come together</h2>
         <p class="lede">A short look at one golden retriever: the reference prints, the paint, the figurine, and the
           spot it lands at home.</p>
-        <a class="btn btn-primary" href="#order" style="max-width: 240px;">Start with photos</a>
+        <a class="btn btn-primary" href="#order">Start with photos</a>
       </div>
       <div class="video-frame">
         <video controls playsinline poster="assets/golden-home.jpg" preload="metadata">
@@ -187,7 +193,7 @@
       </div>
     </section>
 
-    <section id="results">
+    <section id="results" class="reveal">
       <div class="section-head wrap">
         <h2>Photo next to the finished piece</h2>
         <p>Each pair is a reference photo and the painted figurine made in that coat and face.</p>
@@ -251,7 +257,7 @@
       </div>
     </section>
 
-    <section class="wrap peace" id="guarantee">
+    <section class="wrap peace reveal" id="guarantee">
       <img src="assets/hands.jpg" alt="Hands holding a painted golden retriever figurine">
       <div>
         <p class="eyebrow">Before it ships</p>
@@ -262,7 +268,7 @@
       </div>
     </section>
 
-    <section id="journey">
+    <section id="journey" class="reveal">
       <div class="section-head wrap">
         <h2>How a figurine is made</h2>
       </div>
@@ -299,7 +305,7 @@
       </div>
     </section>
 
-    <section class="wrap" id="faq">
+    <section class="wrap reveal" id="faq">
       <div class="section-head">
         <h2>Questions</h2>
       </div>
@@ -335,7 +341,7 @@
       </div>
     </section>
 
-    <section class="wrap close">
+    <section class="wrap close reveal">
       <h2>Start with your favorite photo</h2>
       <p>Name your pet, pick a package, and add a picture. Two or more figurines save 15%.</p>
       <a class="btn btn-primary" href="#order">Create my figurine</a>
@@ -357,7 +363,7 @@
       <strong id="sticky-price">$79</strong>
       <div class="price-note" id="sticky-name">Classic Sit</div>
     </div>
-    <button class="btn btn-primary" type="button" id="sticky-add" style="flex:0 0 auto;">Add to bag</button>
+    <button class="btn btn-primary" type="button" id="sticky-add">Add to bag</button>
   </div>
 
   <dialog id="cart">
@@ -368,8 +374,7 @@
       </header>
       <div id="cart-lines"></div>
       <div class="totals" id="cart-totals" hidden></div>
-      <button class="btn btn-primary" type="button" id="checkout" style="width:100%; margin-top:14px;">Place demo
-        order</button>
+      <button class="btn btn-primary" type="button" id="checkout">Place demo order</button>
       <p class="price-note" id="cart-note"></p>
     </div>
   </dialog>
@@ -386,7 +391,7 @@
   </dialog>
 
   <dialog id="lightbox">
-    <header><button class="icon-btn" type="button" id="close-light" aria-label="Close photo">×</button></header>
+    <button class="icon-btn" type="button" id="close-light" aria-label="Close photo">×</button>
     <img id="light-img" alt="">
   </dialog>
 
